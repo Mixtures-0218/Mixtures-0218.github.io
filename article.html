@@ -109,7 +109,44 @@
             text-align: center;
             font-size: 0.85rem;
             opacity: 0.75;
-            margin-bottom: 25px;
+            margin: 22px auto 28px;
+        }
+
+        .article-figure img {
+            margin: 0 auto 10px;
+        }
+
+        .article-figure figcaption {
+            color: #92a3b6;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .article-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 28px;
+            align-items: center;
+            margin: 18px 0 24px;
+        }
+
+        .article-row p {
+            margin-bottom: 0;
+        }
+
+        .article-row .article-figure {
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .article-row {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 16px;
+            }
+
+            .article-row .article-figure {
+                margin: 0 auto;
+            }
         }
 
         .back-btn {
@@ -201,14 +238,59 @@
             return 'en';
         }
 
+        // 按时间从新到旧排序（列表中从左至右、从上至下）
+        function getSortedArticles() {
+            var sorted = window.ARTICLES_DATA.slice();
+            sorted.sort(function (a, b) {
+                if (a.date > b.date) {
+                    return -1;
+                }
+                if (a.date < b.date) {
+                    return 1;
+                }
+                return 0;
+            });
+            return sorted;
+        }
+
+        // 创建文章插图元素
+        function createArticleFigure(imageObj, lang) {
+            var figure = document.createElement('figure');
+            figure.className = 'article-figure';
+
+            var captionText = '';
+            if (lang === 'zh') {
+                captionText = imageObj.captionZh;
+            } else {
+                captionText = imageObj.captionEn;
+            }
+
+            var imgEl = document.createElement('img');
+            imgEl.src = imageObj.src;
+            imgEl.alt = captionText;
+            if (imageObj.maxWidth) {
+                imgEl.style.maxWidth = '100%';
+                imgEl.style.width = imageObj.maxWidth + 'px';
+                figure.style.maxWidth = imageObj.maxWidth + 'px';
+            }
+
+            var cap = document.createElement('figcaption');
+            cap.textContent = captionText;
+
+            figure.appendChild(imgEl);
+            figure.appendChild(cap);
+            return figure;
+        }
+
         // 渲染文章卡片列表
         function renderArticleList() {
             var listEl = document.getElementById('article-list');
             listEl.innerHTML = '';
             var lang = currentLang();
+            var articles = getSortedArticles();
 
-            for (var i = 0; i < window.ARTICLES_DATA.length; i++) {
-                var article = window.ARTICLES_DATA[i];
+            for (var i = 0; i < articles.length; i++) {
+                var article = articles[i];
                 var card = document.createElement('div');
                 card.className = 'article-card';
                 card.setAttribute('data-id', article.id);
@@ -240,8 +322,8 @@
                 (function (a) {
                     card.addEventListener('click', function () {
                         if (a.type === 'pdf') {
-                            // ENSO 论文：直接新标签页打开 PDF
-                            window.open(a.pdf, '_blank');
+                            // PDF 文章：直接新标签页打开
+                            window.open(a.pdf, '_blank', 'noopener,noreferrer');
                         } else if (a.type === 'link') {
                             // 外部链接（如 arXiv 论文）：新标签页打开
                             window.open(a.url, '_blank', 'noopener,noreferrer');
@@ -287,25 +369,57 @@
                 img.alt = article.title.en;
                 bodyEl.appendChild(img);
             } else if (article.type === 'text') {
-                var paragraphs = article.body[lang] || article.body.en;
+                var paragraphs = article.body[lang];
+                if (!paragraphs) {
+                    paragraphs = article.body.en;
+                }
+                var images = article.body.images;
+                if (!images) {
+                    images = [];
+                }
+
+                // 按段落索引记录需要穿插渲染的图片
+                var trailingImages = [];
+                for (var k = 0; k < images.length; k++) {
+                    if (typeof images[k].afterParagraph !== 'number') {
+                        trailingImages.push(images[k]);
+                    }
+                }
+
                 for (var j = 0; j < paragraphs.length; j++) {
                     var p = document.createElement('p');
                     p.textContent = paragraphs[j];
-                    bodyEl.appendChild(p);
+
+                    var sideImage = null;
+                    var blockImages = [];
+                    for (var m = 0; m < images.length; m++) {
+                        if (images[m].afterParagraph === j) {
+                            if (images[m].layout === 'side-right' && sideImage === null) {
+                                sideImage = images[m];
+                            } else {
+                                blockImages.push(images[m]);
+                            }
+                        }
+                    }
+
+                    if (sideImage !== null) {
+                        var row = document.createElement('div');
+                        row.className = 'article-row';
+                        row.appendChild(p);
+                        row.appendChild(createArticleFigure(sideImage, lang));
+                        bodyEl.appendChild(row);
+                    } else {
+                        bodyEl.appendChild(p);
+                    }
+
+                    for (var b = 0; b < blockImages.length; b++) {
+                        bodyEl.appendChild(createArticleFigure(blockImages[b], lang));
+                    }
                 }
-                // 图片（多语言说明）
-                var images = article.body.images || [];
-                for (var k = 0; k < images.length; k++) {
-                    var figure = document.createElement('figure');
-                    figure.className = 'article-figure';
-                    var img2 = document.createElement('img');
-                    img2.src = images[k].src;
-                    img2.alt = lang === 'zh' ? images[k].captionZh : images[k].captionEn;
-                    var cap = document.createElement('p');
-                    cap.textContent = lang === 'zh' ? images[k].captionZh : images[k].captionEn;
-                    figure.appendChild(img2);
-                    figure.appendChild(cap);
-                    bodyEl.appendChild(figure);
+
+                // 未指定段落位置的图片默认附在文末
+                for (var t = 0; t < trailingImages.length; t++) {
+                    bodyEl.appendChild(createArticleFigure(trailingImages[t], lang));
                 }
             }
 

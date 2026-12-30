@@ -20,6 +20,21 @@ window.ARTICLES_DATA = [
     url: 'https://arxiv.org/abs/2611.31564'
   },
   {
+    id: 'research-symposium-2026',
+    icon: '🌪️',
+    title: {
+      zh: '机器学习天气模型在再现中尺度龙卷风有利对流环境中的评估（2026 研究研讨会海报）',
+      en: 'Evaluation of Machine-Learning Weather Models in Reproducing Mesoscale Tornado-Favorable Convective Environments (Research Symposium 2026 Poster)'
+    },
+    description: {
+      zh: '2026 年华盛顿大学本科生研究研讨会海报：评估盘古天气、风乌、伏羲及 GFS 在 10 次俄克拉荷马 EF3/EF3+ 龙卷风有利对流环境中的表现',
+      en: 'Research Symposium 2026 poster: evaluating Pangu-Weather, FengWu, FuXi, and GFS across 10 Oklahoma EF3/EF3+ tornado-favorable convective environments'
+    },
+    date: '2026-05-14',
+    type: 'pdf', // 新标签页打开 PDF
+    pdf: '文章/Research Symposium 2026.pdf'
+  },
+  {
     id: 'seattle-electricity',
     icon: '⚡️',
     title: {
@@ -76,42 +91,30 @@ window.ARTICLES_DATA = [
         'The atmospheric river also occurs in China. Together with the subtropical high and the southern trough, it causes heavy rains in the middle and lower reaches of the Yangtze River. For example, Zhengzhou experienced heavy rainfall on July 20, 2021. According to the China Meteorological Administration, the precipitation from 4 p.m. to 5 p.m. on that day was 201.9 mm, causing 292 deaths. Therefore, the atmospheric river has become an important research direction nowadays, and precise prediction of the development of the atmospheric river could save more lives in this climate-changing world.'
       ],
       images: [
-        { src: '文章/大气河.png', captionZh: '2023 年 12 月 5 日大气河事件卫星图片（图源 Windy.com）', captionEn: 'Satellite picture of an atmospheric river on 5 Dec. 2023 (From Windy.com)' },
-        { src: '文章/大气河850hPa.png', captionZh: '2023 年 12 月 5 日大气河事件 850hPa 云中水汽含量（图源 EarthNullSchool）', captionEn: 'Cloud moisture on 850hPa of the atmospheric river on 5 Dec. 2023 (From EarthNullSchool)' },
-        { src: '文章/OLYMPEX.png', captionZh: '奥林匹亚山项目示意图', captionEn: 'The OLYMPEX program' }
-      ]
-    },
-  },
-  {
-    id: 'inversion-layer',
-    icon: '🌫️',
-    title: {
-      zh: '产生逆温层的原因',
-      en: 'The Causes of the Inversion Layer'
-    },
-    description: {
-      zh: '介绍形成逆温层的三个主要原因',
-      en: 'Introducing three main causes of the formation of the inversion layer'
-    },
-    date: '2020-02-07',
-    type: 'text',
-    body: {
-      zh: [
-        '您是否见过一种称为冻雨的现象？这种灾害性天气是由所谓的逆温层引起的，该层是使温度反转的一层大气。在本文中，将讨论引起逆温层的 3 个原因。不过，还有其他原因导致这种现象。',
-        '第一个是最常见的原因——晴空辐射。晚上天气晴朗时，由于地面原因，下垫面将迅速失去温度。但是在高层空气中散失热量的速度很慢，然后就出现了逆温层。随着时间的流逝，逆温层将从下垫面到对流层上层越来越宽。例如，由于逆温层在早上最宽，雾霾会在早晨集中，并阻碍空气扩散。因此，这成为在主要区域形成逆温层的最常见原因。',
-        '第二个原因是锋面。当冷锋和暖锋形成准静止锋时，就会发生这种情况。这是因为冷空气的密度大，低于暖空气的密度。冷空气量和热空气量之间的过渡区将形成逆温层。例如，中国贵州总是形成逆温层，因为它的地形很容易让准静止锋产生。另外，锋面逆温是最容易引起冻雨的一个原因。',
-        '最后一个因素是地形，尤其是盆地和山谷地区。冷空气将在夜间从山上滑落到低海拔地区，并在较低区域托举暖空气以形成地形逆温。科罗拉多大峡谷和美国西部通常具有这种逆温层。另外，在地形逆温过程中会形成山谷风。这种地形逆温在每个山谷和小盆地中都很常见。',
-        '简而言之，以上三个原因就是逆温层的常见原因。当然，还有其他原因和条件来形成这种现象。'
-      ],
-      en: [
-        'Have you ever heard of a phenomenon called freezing rain? This hazardous weather is caused by a layer of the atmosphere called the inversion layer, in which the temperature reverses with height. In this article, three causes of the inversion layer will be discussed. However, there are other factors that also contribute to this phenomenon.',
-        'The first and most common cause is clear-sky radiative cooling. When the weather is clear at night, the ground quickly loses its heat due to its surface properties. However, the rate at which heat is dissipated in the upper atmosphere is much slower, resulting in the formation of an inversion layer. Over time, the inversion layer becomes wider from the surface to the upper troposphere. For instance, because the inversion layer is widest in the morning, fog and haze tend to concentrate and hinder air diffusion. This is why it is the most common cause of the inversion layer in major regions.',
-        'The second cause is fronts. When a cold front and a warm front form a quasi-stationary front, an inversion layer occurs. This is because cold air is denser than warm air. The transition zone between the cold and warm air masses creates the inversion layer. For example, Guizhou province in China always has an inversion layer because the terrain there is easily conducive to quasi-stationary fronts. Additionally, front inversion is the most common cause of freezing rain.',
-        'The last factor is terrain, especially in basins and valley areas. Cold air slides down mountains at night and uplifts warm air in lower elevations to form a terrain inversion. The Grand Canyon and the western United States typically have this type of inversion layer. Furthermore, valley winds form during terrain inversions. This type of terrain inversion is common in every valley and small basin.',
-        'In summary, the three factors above are the common causes of the inversion layer. Of course, there are other reasons and conditions that also contribute to this phenomenon.'
-      ],
-      images: [
-        { src: '文章/逆温层.png', captionZh: '逆温层示意图', captionEn: 'Schematic of the inversion layer' }
+        {
+          src: '文章/大气河.png',
+          captionZh: '2023 年 12 月 5 日大气河事件卫星图片（图源 Windy.com）',
+          captionEn: 'Satellite picture of an atmospheric river on 5 Dec. 2023 (From Windy.com)',
+          afterParagraph: 0,
+          layout: 'center',
+          maxWidth: 560
+        },
+        {
+          src: '文章/大气河850hPa.png',
+          captionZh: '2023 年 12 月 5 日大气河事件 850hPa 云中水汽含量（图源 EarthNullSchool）',
+          captionEn: 'Cloud moisture on 850hPa of the atmospheric river on 5 Dec. 2023 (From EarthNullSchool)',
+          afterParagraph: 1,
+          layout: 'side-right',
+          maxWidth: 260
+        },
+        {
+          src: '文章/OLYMPEX.png',
+          captionZh: '奥林匹亚山项目示意图',
+          captionEn: 'The OLYMPEX program',
+          afterParagraph: 2,
+          layout: 'center',
+          maxWidth: 360
+        }
       ]
     },
   },
